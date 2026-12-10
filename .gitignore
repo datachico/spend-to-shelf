@@ -1,7 +1,7 @@
 # Generated data: rebuilt by `make all`, never committed
-raw/
-warehouse/
-_site/
+/raw/
+/warehouse/
+/_site/
 
 # Python
 .venv/

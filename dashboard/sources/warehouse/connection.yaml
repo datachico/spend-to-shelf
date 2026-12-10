@@ -1,0 +1,7 @@
+# An in-memory DuckDB that reads the Parquet files exported from the dbt marts
+# (`make export`). Reading Parquet rather than the warehouse file keeps the
+# dashboard independent of the DuckDB version used to build the warehouse.
+name: warehouse
+type: duckdb
+options:
+  filename: ":memory:"

@@ -41,7 +41,7 @@ export: ## Export the marts to Parquet for the dashboard
 	$(PY) scripts/export_marts.py --db $(DB) --out warehouse/exports
 
 dashboard: export ## Build the Evidence dashboard as a static site
-	cd dashboard && npm run sources && npm run build
+	cd dashboard && npm run sources:strict && npm run build:strict
 
 dev: export ## Run the dashboard locally with live reload
 	cd dashboard && npm run sources && npm run dev
