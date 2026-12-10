@@ -1,0 +1,21 @@
+{
+  "name": "spend-to-shelf",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "make setup",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Evidence dashboard", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "innoverio.vscode-dbt-power-user",
+        "evidence-dev.evidence"
+      ]
+    }
+  }
+}

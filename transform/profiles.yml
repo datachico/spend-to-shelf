@@ -1,0 +1,8 @@
+spend_to_shelf:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # Relative to this folder; the Makefile runs dbt from here.
+      path: "{{ env_var('DUCKDB_PATH', '../warehouse/spend_to_shelf.duckdb') }}"
+      threads: 4

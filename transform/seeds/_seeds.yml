@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: state_regions
+    description: >
+      US states (plus DC) mapped to Brightline's six sales regions, which match
+      QuickStop's regional business units. A zip-level reference table joins
+      onto this in a later milestone.
+    columns:
+      - name: state_code
+        description: Two-letter USPS state code.
+        data_tests: [unique, not_null]
+      - name: state_name
+        data_tests: [not_null]
+      - name: region
+        description: Brightline sales region.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Pacific, Mountain, Southwest, Midwest, Southeast, Northeast]

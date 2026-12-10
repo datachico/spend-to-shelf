@@ -1,0 +1,15 @@
+# Open-source Evidence (MIT), pinned in package.json. Builds a static site.
+
+deployment:
+  # The site is published at https://datachico.github.io/spend-to-shelf/
+  basePath: /spend-to-shelf
+
+appearance:
+  default: light
+  switcher: true
+
+plugins:
+  components:
+    "@evidence-dev/core-components": {}
+  datasources:
+    "@evidence-dev/duckdb": {}

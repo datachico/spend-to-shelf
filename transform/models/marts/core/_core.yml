@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_region
+    description: One row per Brightline sales region, with the states it covers.
+    columns:
+      - name: region_name
+        description: Sales region (Pacific, Mountain, Southwest, Midwest, Southeast, Northeast).
+        data_tests: [unique, not_null]
+      - name: state_count
+        description: Number of states (and DC) in the region.
+        data_tests: [not_null]
+      - name: state_codes
+        description: Two-letter codes of the states in the region.
+
+exposures:
+  - name: spend_to_shelf_dashboard
+    label: Spend to Shelf dashboard
+    type: dashboard
+    maturity: low
+    url: https://datachico.github.io/spend-to-shelf/
+    description: The Evidence dashboard, built from the marts and published to GitHub Pages.
+    depends_on:
+      - ref('dim_region')
+    owner:
+      name: datachico

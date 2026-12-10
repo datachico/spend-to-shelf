@@ -1,0 +1,7 @@
+# Python dependencies for generation, loading and transformation.
+duckdb>=1.4,<3
+dbt-duckdb~=1.11.0
+numpy>=2.0
+pandas>=2.2
+pyarrow>=17
+openpyxl>=3.1
