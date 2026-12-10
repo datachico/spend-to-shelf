@@ -5,3 +5,4 @@ numpy>=2.0
 pandas>=2.2
 pyarrow>=17
 openpyxl>=3.1
+xlsxwriter>=3.2

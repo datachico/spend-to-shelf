@@ -14,7 +14,7 @@ that you only get the answer by joining them.
 | Setting | Value |
 | --- | --- |
 | Start | Monday 5 January 2026 |
-| Length | 104 weeks (two full seasonal cycles), ending Sunday 2 January 2028 |
+| Length | 104 weeks (two full seasonal cycles), ending Sunday 2 January 2028 (Summit's last monthly file, December 2027, covers through 26 December) |
 | Grain | Daily for ads, events and Shopify; weekly for stores |
 | Random seed | 42 (fixed, so every run rebuilds the same world) |
 
@@ -61,7 +61,7 @@ Lift is the rise in shelf demand while a chain-targeted campaign's adstock is at
 | QuickStop | Southeast | **+18%** | ~6 weeks | Works well |
 | QuickStop | Midwest | **+12%** | ~5 weeks | Works |
 | QuickStop | Pacific, Northeast | 0% | — | **Clicks rise, reorders don't**: the proxy metric misleads |
-| FuelCo | Southwest | **+8%** | ~7 weeks | Works, but only visible once Granite Retail Group stores are mapped to FuelCo |
+| FuelCo | Southwest | **+13%** | ~7 weeks | Works, but only visible once Granite Retail Group stores are mapped to FuelCo |
 | FuelCo | Mountain | 0% | — | No effect |
 | Corner Express | Southeast | +5% | ~4 weeks | Small, noisy, borderline |
 | ValueMart (big box) | All | +4% | 1–2 weeks (POS sales) | Broad and quick; shows in sales, not reorders |
@@ -70,6 +70,23 @@ Lift is the rise in shelf demand while a chain-targeted campaign's adstock is at
 Noise is set so that no single weekly series makes the effect obvious: you need the lagged,
 region × chain aggregation in the spend-to-shelf mart to see it. The exact values are saved to
 `truth/planted_effects.csv`.
+
+**Seasonality is a trap, by design.** Campaigns run in each product's peak season, when
+reorders rise anyway. A naive before/during comparison therefore shows a "lift" of 15–50% in
+*every* segment, including those with no planted effect. Comparing each targeted chain with
+**independent stores in the same region and week** (a control group that no chain campaign
+targets) removes the season and recovers the truth. Checked on the generated data:
+
+| Segment | Planted | Recovered lag | Recovered lift (ClearDay / SteadyGo) |
+| --- | --- | --- | --- |
+| QuickStop Southeast | +18%, 6 wk | 6 wk | +13% / +8% |
+| QuickStop Midwest | +12%, 5 wk | 5 wk | +14% / +11% |
+| FuelCo Southwest | +13%, 7 wk | 6 wk | +14% / +14% |
+| Corner Express Southeast | +5%, 4 wk | 4 wk | +3% / +1% (borderline, as intended) |
+| Segments with no effect | none | — | −2% to +5% (the noise floor) |
+
+Recovered lifts scatter around the planted ones: flights rarely run long enough to reach full
+strength, and the noise floor is about ±5%. The spend-to-shelf mart will carry this control comparison.
 
 ## 4. The world
 

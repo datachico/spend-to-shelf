@@ -1,6 +1,25 @@
 version: 2
 
 seeds:
+  - name: zip3_to_state
+    description: >
+      Public USPS assignment of 3-digit zip prefixes to states, simplified to contiguous
+      ranges. Joins onto state_regions to place any zip code in a sales region.
+    config:
+      column_types:
+        zip3: varchar
+        state_code: varchar
+    columns:
+      - name: zip3
+        description: First three digits of a zip code, zero-padded.
+        data_tests: [unique, not_null]
+      - name: state_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('state_regions')
+                field: state_code
   - name: state_regions
     description: >
       US states (plus DC) mapped to Brightline's six sales regions, which match

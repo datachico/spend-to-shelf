@@ -15,14 +15,16 @@ that run on a laptop.
 | 🧬 **dbt docs and lineage** | https://datachico.github.io/spend-to-shelf/dbt-docs/ |
 | 🦆 **Query the data in your browser** | Open [shell.duckdb.org](https://shell.duckdb.org) and run `select * from 'https://datachico.github.io/spend-to-shelf/exports/dim_region.parquet';` |
 | 📄 **Project brief** | [docs/project-brief.md](docs/project-brief.md) |
+| 🧪 **Generator design** | [docs/generator-design.md](docs/generator-design.md) |
+| 🗂️ **Sample source files** | [samples/](samples/) |
 
 ## Status
 
-🚧 **In progress.** The pipeline runs end to end and publishes automatically. The synthetic
-data generator is next.
+🚧 **In progress.** The synthetic world generator is done: `make generate` writes ~320 messy
+source files (CSV, Parquet, Excel) in about a minute. Loading them into DuckDB is next.
 
 - [x] Project skeleton, Makefile, CI and GitHub Pages publishing
-- [ ] 1. Synthetic world generator, with the planted effect and data quality issues
+- [x] 1. Synthetic world generator, with the planted effect and data quality issues
 - [ ] 2. Load step into DuckDB
 - [ ] 3. dbt staging models and source tests
 - [ ] 4. Store unification and active-store / reorder logic

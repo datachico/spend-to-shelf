@@ -11,7 +11,7 @@ DB      := warehouse/spend_to_shelf.duckdb
 DBT_RUN := cd transform && $(DBT)
 DBT_ARGS := --profiles-dir .
 
-.PHONY: help setup generate load build test docs export dashboard dev site all clean
+.PHONY: help setup generate samples load build test docs export dashboard dev site all clean
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -22,8 +22,11 @@ setup: ## Install Python and Node dependencies
 	$(PY) -m pip install --quiet -r requirements.txt
 	cd dashboard && npm ci
 
-generate: ## Write the synthetic source files into raw/
-	$(PY) -m generator --out raw
+generate: ## Write the synthetic source files into raw/ (answer key in truth/)
+	$(PY) -m generator --out raw --truth truth
+
+samples: ## Regenerate and refresh the small committed examples in samples/
+	$(PY) -m generator --out raw --truth truth --samples samples
 
 load: ## Load raw/ into the DuckDB warehouse
 	$(PY) -m loader --raw raw --db $(DB)
@@ -57,4 +60,4 @@ site: dashboard docs ## Assemble the site published to GitHub Pages
 all: generate load build site ## Run the whole pipeline end to end
 
 clean: ## Remove generated data and build output
-	rm -rf raw warehouse _site transform/target transform/logs dashboard/build dashboard/.evidence/template
+	rm -rf raw truth warehouse _site transform/target transform/logs dashboard/build dashboard/.evidence/template
